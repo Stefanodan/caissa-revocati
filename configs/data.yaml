@@ -1,0 +1,72 @@
+seed: 42
+
+paths:
+  raw_dir: data/raw
+  processed_dir: data/processed
+  games_metadata: data/processed/games.parquet
+  positions_dataset: data/processed/positions.parquet
+
+players:
+  tal:
+    id: 0
+    display_name: "Mikhail Tal"
+    pgn_file: "Tal.pgn"
+    # Matches e.g. "Tal, Mihail", "Tal, Mikhail", "Tal, Mihails", "Tal, M."
+    # while rejecting homonyms such as "Tal, Baron" or "Shaked, Tal".
+    name_regex: '(?i)^tal,\s*(?:m(?:ihail|ikhail|ihails|ichail)\b|m(?:\.|\b))'
+    year_min: 1949
+    year_max: 1992
+
+  kasparov:
+    id: 1
+    display_name: "Garry Kasparov"
+    pgn_file: "Kasparov.pgn"
+    # Matches e.g. "Kasparov, Garry", "Kasparov, Gary", "Kasparov, Garri", "Kasparov, G."
+    # while rejecting e.g. "Kasparov, Sergey" and "Kasparova, Tatiana".
+    name_regex: '(?i)^kasparov,\s*(?:gar(?:ry|y|ri|ik)\b|g(?:\.|\b))'
+    year_min: 1973
+    year_max: 2025
+
+  fischer:
+    id: 2
+    display_name: "Bobby Fischer"
+    pgn_file: "Fischer.pgn"
+    # Matches e.g. "Fischer, Robert James", "Fischer, Robert J.", "Fischer, Bobby", "Fischer, R. J."
+    # while rejecting other players named Fischer.
+    name_regex: '(?i)^fischer,\s*(?:robert(?:\s+j(?:\.?|ames))?|bobby|r(?:\.\s*j\.?|\s+j\.?|j|\.?)|b\.?)\s*$'
+    year_min: 1955
+    year_max: 1992
+
+  karpov:
+    id: 3
+    display_name: "Anatoly Karpov"
+    pgn_file: "Karpov.pgn"
+    # Matches e.g. "Karpov, Anatoly", "Karpov, Anatoli", "Karpov, Anatolij", "Karpov, A."
+    # while rejecting e.g. "Karpov, Alexander" and "Karpov, Alexey".
+    name_regex: '(?i)^karpov,\s*(?:anatol(?:y|i|ij|iy)\b|a(?:\.|\b))'
+    year_min: 1961
+    year_max: 2025
+
+  petrosian:
+    id: 4
+    display_name: "Tigran V. Petrosian"
+    pgn_file: "Petrosian.pgn"
+    # Strictly matches Tigran Vartanovich Petrosian (1929-1984) and rejects
+    # Tigran L. Petrosian (b. 1984), Tigran S. Petrosian, Arshak Petrosian, etc.
+    name_regex: '(?i)^petros[ijy]an,\s*(?:tigran(?:\s+v(?:\.?|artanovich))?|t(?:\.\s*v\.?|\s+v\.?|v|\.?))\s*$'
+    year_min: 1945
+    year_max: 1984
+
+filtering:
+  min_game_plies: 20
+  extract_ply_min: 16
+  extract_ply_max: 70
+  ignore_pgn_elo: true
+  deduplicate_prefix_keep_longest: true
+
+split:
+  group_by: "game_id"
+  train_ratio: 0.8
+  val_ratio: 0.1
+  test_ratio: 0.1
+  seed: 42

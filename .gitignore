@@ -1,0 +1,38 @@
+# Raw chess PGN dumps and processed datasets
+data/raw/*.pgn
+data/processed/*
+!data/processed/.gitkeep
+
+# Model checkpoints, weights, and tabular artifacts
+checkpoints/
+*.pt
+*.pth
+*.ckpt
+*.parquet
+
+# Python virtual environments
+.venv/
+venv/
+env/
+.conda/
+
+# Bytecode and tool caches
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.cache/
+.ipynb_checkpoints/
+
+# Build and packaging outputs
+build/
+dist/
+*.egg-info/
+*.egg
+
+# Local environment and OS files
+.env
+.DS_Store
+Thumbs.db
