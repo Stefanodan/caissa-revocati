@@ -13,7 +13,7 @@ players:
     pgn_file: "Tal.pgn"
     # Matches e.g. "Tal, Mihail", "Tal, Mikhail", "Tal, Mihails", "Tal, M."
     # while rejecting homonyms such as "Tal, Baron" or "Shaked, Tal".
-    name_regex: '(?i)^tal,\s*(?:m(?:ihail|ikhail|ihails|ichail)\b|m(?:\.|\b))'
+    name_regex: '(?i)^tal,\s*(?:m(?:ihail|ikhail|ihails|ichail)(?:\s+n(?:\.?|ekhemievich))?|m(?:\.\s*n\.?|\s+n\.?|n|\.?))\s*$'
     year_min: 1949
     year_max: 1992
 
@@ -21,9 +21,9 @@ players:
     id: 1
     display_name: "Garry Kasparov"
     pgn_file: "Kasparov.pgn"
-    # Matches e.g. "Kasparov, Garry", "Kasparov, Gary", "Kasparov, Garri", "Kasparov, G."
-    # while rejecting e.g. "Kasparov, Sergey" and "Kasparova, Tatiana".
-    name_regex: '(?i)^kasparov,\s*(?:gar(?:ry|y|ri|ik)\b|g(?:\.|\b))'
+    # Matches e.g. "Kasparov, Garry", "Kasparov, Gary", "Kasparov,G", "Kasparov, G."
+    # while rejecting homonyms (e.g. "Kasparov,Georgy", "Kasparov, Sergey") and consultation games.
+    name_regex: '(?i)^kasparov,\s*(?:gar(?:ry|y|ri|ik)(?:\s+k(?:\.?|imovich))?|g(?:\.\s*k\.?|\s+k\.?|k|\.?))\s*$'
     year_min: 1973
     year_max: 2025
 
@@ -41,9 +41,9 @@ players:
     id: 3
     display_name: "Anatoly Karpov"
     pgn_file: "Karpov.pgn"
-    # Matches e.g. "Karpov, Anatoly", "Karpov, Anatoli", "Karpov, Anatolij", "Karpov, A."
-    # while rejecting e.g. "Karpov, Alexander" and "Karpov, Alexey".
-    name_regex: '(?i)^karpov,\s*(?:anatol(?:y|i|ij|iy)\b|a(?:\.|\b))'
+    # Matches e.g. "Karpov, Anatoly", "Karpov,Ana", "Karpov,An", "Karpov, A."
+    # while rejecting homonyms (e.g. "Karpov, Anantoly2", "Karpov, Alexander").
+    name_regex: '(?i)^karpov,\s*(?:anatol(?:y|i|ij|iy)(?:\s+e(?:\.?|vgenyevich))?|ana\.?|an\.?|a(?:\.\s*e\.?|\s+e\.?|e|\.?))\s*$'
     year_min: 1961
     year_max: 2025
 
