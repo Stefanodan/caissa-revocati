@@ -1,0 +1,22 @@
+seed: 42
+
+model:
+  # Supported Maia-2 pretrained checkpoints: "rapid" (closest to classical GM games) or "blitz".
+  type: "rapid"
+  # "auto" selects CUDA -> MPS -> CPU automatically (CPU locally, GPU on Colab).
+  device: "auto"
+  save_root: "checkpoints/maia2_models"
+  # Maia-2 uses 11 Elo buckets: <1100 (0), 1100-1199 (1), ..., 1900-1999 (9), >=2000 (10).
+  # Setting 2000 fixes both self and opponent to the highest (master) bucket (>=2000, index 10).
+  elo_self: 2000
+  elo_oppo: 2000
+
+evaluation:
+  data_config: "configs/data.yaml"
+  test_parquet: "data/processed/test.parquet"
+  output_json: "outputs/baseline_zeroshot.json"
+  batch_size: 256
+  num_workers: 0
+  top_k:
+    - 1
+    - 3
