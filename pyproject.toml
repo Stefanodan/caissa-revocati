@@ -6,7 +6,7 @@ build-backend = "setuptools.build_meta"
 name = "caissa-revocati"
 version = "0.1.0"
 description = "Reproducible multi-style chess behavioral cloning for 5 World Champion Grandmasters."
-requires-python = ">=3.10,<3.13"
+requires-python = ">=3.10"
 dependencies = [
     "python-chess",
     "numpy",
