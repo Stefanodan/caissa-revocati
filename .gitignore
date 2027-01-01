@@ -3,8 +3,9 @@ data/raw/*.pgn
 data/processed/*
 !data/processed/.gitkeep
 
-# Model checkpoints, weights, and tabular artifacts
+# Model checkpoints, weights, evaluation outputs, and tabular artifacts
 checkpoints/
+outputs/
 *.pt
 *.pth
 *.ckpt
