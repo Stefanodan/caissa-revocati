@@ -1,0 +1,18 @@
+seed: 42
+
+model:
+  # Supported Maia-2 pretrained checkpoints: "rapid" or "blitz".
+  type: "rapid"
+  # "auto" selects CUDA -> MPS -> CPU automatically.
+  device: "auto"
+  save_root: "checkpoints/maia2_models"
+  # Maia-2 highest (master) Elo bucket (>=2000 -> index 10).
+  elo_self: 2000
+  elo_oppo: 2000
+  num_players: 5
+  player_embed_dim: 64
+  # Final residual blocks in MAIA2Model.transformer.elo_layers to modulate with FiLM (max 2).
+  num_film_blocks: 2
+  # Also apply FiLM directly after MAIA2Model.last_ln (right before policy head fc_1).
+  film_after_last_ln: true
+  train_policy_head: false
